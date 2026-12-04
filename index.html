@@ -1,0 +1,102 @@
+<div class="clipper-app">
+  <header class="app-header">
+    <div>
+      <h1>AI Shorts Cutter</h1>
+      <p class="subtitle">Upload a video file and generate clips directly in your browser.</p>
+    </div>
+    <span id="statusPill" class="status-pill">Ready</span>
+  </header>
+
+  <div id="errorBox" class="error-box" hidden></div>
+
+  <div class="grid-layout">
+    <section class="panel controls-panel">
+      <div class="field">
+        <label for="videoFile">Upload Video File</label>
+        <input id="videoFile" type="file" accept="video/*" />
+        <div id="fileInfo" class="hint-text">No video selected yet.</div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="durationSelect">Short Duration</label>
+          <select id="durationSelect">
+            <option value="5">5 Seconds</option>
+            <option value="10">10 Seconds</option>
+            <option value="15" selected>15 Seconds</option>
+            <option value="30">30 Seconds</option>
+            <option value="60">60 Seconds</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="countSelect">Number of Shorts</label>
+          <select id="countSelect">
+            <option value="2">2 Shorts</option>
+            <option value="3" selected>3 Shorts</option>
+            <option value="4">4 Shorts</option>
+            <option value="5">5 Shorts</option>
+            <option value="6">6 Shorts</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="addonRatio">Aspect Ratio</label>
+          <select id="addonRatio">
+            <option value="9:16" selected>9:16 (Vertical Shorts)</option>
+            <option value="16:9">16:9 (Landscape)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="addonLang">Caption Language</label>
+          <select id="addonLang">
+            <option value="English" selected>English</option>
+            <option value="Urdu">Urdu</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Spanish">Spanish</option>
+            <option value="Arabic">Arabic</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="toggle-row" for="captionsToggle">
+          <span>
+            <strong>Auto Captions</strong>
+            <small>Add caption style metadata to generated shorts</small>
+          </span>
+          <input id="captionsToggle" type="checkbox" checked />
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="captionStyle">Caption Style</label>
+        <select id="captionStyle">
+          <option value="Bold Center" selected>Bold Center</option>
+          <option value="Highlight Pop">Highlight Pop</option>
+          <option value="Clean Bottom">Clean Bottom</option>
+          <option value="Neon Box">Neon Box</option>
+        </select>
+        <div id="captionStyleBoxes" class="style-boxes">
+          <button type="button" class="style-box active" data-style="Bold Center">Bold Center</button>
+          <button type="button" class="style-box" data-style="Highlight Pop">Highlight Pop</button>
+          <button type="button" class="style-box" data-style="Clean Bottom">Clean Bottom</button>
+          <button type="button" class="style-box" data-style="Neon Box">Neon Box</button>
+        </div>
+      </div>
+
+      <button id="generateBtn" type="button" class="primary-btn">Generate Shorts</button>
+    </section>
+
+    <section class="panel results-panel">
+      <h2>Generated Shorts</h2>
+      <div id="emptyState" class="empty-state">
+        Upload a video file and click <strong>Generate Shorts</strong> to create clips.
+      </div>
+      <div id="shortsList" class="shorts-grid"></div>
+    </section>
+  </div>
+</div>
